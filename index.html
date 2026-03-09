@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cronograma de Estudos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  
+  <!--CSS DO PROJETO-->
+  <link rel="stylesheet" href="css/style.css" />    
+    
+
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="container" style="max-width:800px">
+      <div><span class="dot-live"></span><span class="label-tag">CRONOGRAMA ATIVO</span></div>
+      <div class="app-title">Plano de Estudos</div>
+      <div class="app-sub">Segunda a Sexta &nbsp;·&nbsp; 21:30 → 00:00 &nbsp;·&nbsp; 2h30 por dia</div>
+    </div>
+  </div>
+
+  <div class="container py-4" style="max-width:800px">
+
+    <!-- STATS -->
+    <div class="row g-3 mb-4">
+      <div class="col-3"><div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-value" style="color:#f1f5f9">12,5h</div><div class="stat-label">Horas/semana</div></div></div>
+      <div class="col-3"><div class="stat-card"><div class="stat-icon">📘</div><div class="stat-value" style="color:var(--green)">~7h</div><div class="stat-label">Alura</div></div></div>
+      <div class="col-3"><div class="stat-card"><div class="stat-icon">🗄️</div><div class="stat-value" style="color:var(--amber)">~4,5h</div><div class="stat-label">SQL Server</div></div></div>
+      <div class="col-3"><div class="stat-card"><div class="stat-icon">🚀</div><div class="stat-value" style="color:var(--purple)">~1h</div><div class="stat-label">Projeto</div></div></div>
+    </div>
+
+    <!-- DAY TABS -->
+    <div class="day-tabs" id="dayTabs">
+      <button class="day-btn active-green" data-day="0">SEG</button>
+      <button class="day-btn" data-day="1">TER</button>
+      <button class="day-btn" data-day="2">QUA</button>
+      <button class="day-btn" data-day="3">QUI</button>
+      <button class="day-btn" data-day="4">SEX</button>
+    </div>
+
+    <!-- DAY PANELS -->
+    <div id="dayPanels">
+
+      <!-- SEG -->
+      <div class="day-panel day-card" data-panel="0" style="border:1px solid rgba(0,212,170,0.2)">
+        <div class="day-card-header">
+          <div><div class="day-name" style="color:var(--green)">Segunda-feira</div><div class="day-range">21:30 — 00:00</div></div>
+          <div class="day-duration">150min</div>
+        </div>
+        <div class="day-blocks">
+          <div class="block block-alura">
+            <div class="block-icon">📘</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-alura">Alura — Teoria</span>
+                <span class="block-time">21:30 · 60min</span>
+              </div>
+              <div class="block-desc">Assistir aulas da trilha Back-End</div>
+            </div>
+          </div>
+          <div class="block block-alura">
+            <div class="block-icon">💻</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-alura">Alura — Prática</span>
+                <span class="block-time">22:30 · 90min</span>
+              </div>
+              <div class="block-desc">Reproduzir o que aprendeu no código</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TER -->
+      <div class="day-panel day-card" data-panel="1" style="display:none;border:1px solid rgba(245,158,11,0.2)">
+        <div class="day-card-header">
+          <div><div class="day-name" style="color:var(--amber)">Terça-feira</div><div class="day-range">21:30 — 00:00</div></div>
+          <div class="day-duration">150min</div>
+        </div>
+        <div class="day-blocks">
+          <div class="block block-sql">
+            <div class="block-icon">🗄️</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-sql">SQL Server — Teoria</span>
+                <span class="block-time">21:30 · 90min</span>
+              </div>
+              <div class="block-desc">Curso Udemy · Prof. Wolney Maia</div>
+            </div>
+          </div>
+          <div class="block block-sql">
+            <div class="block-icon">⚡</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-sql">SQL — Exercícios</span>
+                <span class="block-time">23:00 · 60min</span>
+              </div>
+              <div class="block-desc">Praticar queries e procedures no SSMS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUA -->
+      <div class="day-panel day-card" data-panel="2" style="display:none;border:1px solid rgba(0,212,170,0.2)">
+        <div class="day-card-header">
+          <div><div class="day-name" style="color:var(--green)">Quarta-feira</div><div class="day-range">21:30 — 00:00</div></div>
+          <div class="day-duration">150min</div>
+        </div>
+        <div class="day-blocks">
+          <div class="block block-alura">
+            <div class="block-icon">📘</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-alura">Alura — Teoria</span>
+                <span class="block-time">21:30 · 60min</span>
+              </div>
+              <div class="block-desc">Continuar trilha Back-End</div>
+            </div>
+          </div>
+          <div class="block block-alura">
+            <div class="block-icon">💻</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-alura">Alura — Prática</span>
+                <span class="block-time">22:30 · 90min</span>
+              </div>
+              <div class="block-desc">Mini-projeto ou exercício guiado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUI -->
+      <div class="day-panel day-card" data-panel="3" style="display:none;border:1px solid rgba(245,158,11,0.2)">
+        <div class="day-card-header">
+          <div><div class="day-name" style="color:var(--amber)">Quinta-feira</div><div class="day-range">21:30 — 00:00</div></div>
+          <div class="day-duration">150min</div>
+        </div>
+        <div class="day-blocks">
+          <div class="block block-sql">
+            <div class="block-icon">🗄️</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-sql">SQL Server — Teoria</span>
+                <span class="block-time">21:30 · 90min</span>
+              </div>
+              <div class="block-desc">Curso Udemy · avançar no módulo atual</div>
+            </div>
+          </div>
+          <div class="block block-sql">
+            <div class="block-icon">🏆</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-sql">SQL — Desafios</span>
+                <span class="block-time">23:00 · 60min</span>
+              </div>
+              <div class="block-desc">Resolver desafios práticos de SP e funções</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEX -->
+      <div class="day-panel day-card" data-panel="4" style="display:none;border:1px solid rgba(167,139,250,0.2)">
+        <div class="day-card-header">
+          <div><div class="day-name" style="color:var(--purple)">Sexta-feira</div><div class="day-range">21:30 — 00:00</div></div>
+          <div class="day-duration">150min</div>
+        </div>
+        <div class="day-blocks">
+          <div class="block block-alura">
+            <div class="block-icon">🔁</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-alura">Revisão Alura</span>
+                <span class="block-time">21:30 · 45min</span>
+              </div>
+              <div class="block-desc">Revisar anotações e consolidar a semana</div>
+            </div>
+          </div>
+          <div class="block block-sql">
+            <div class="block-icon">🔁</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-sql">Revisão SQL</span>
+                <span class="block-time">22:15 · 45min</span>
+              </div>
+              <div class="block-desc">Refazer queries e revisar conceitos</div>
+            </div>
+          </div>
+          <div class="block block-project">
+            <div class="block-icon">🚀</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="block-label block-label-project">Projeto / Portfólio</span>
+                <span class="block-time">23:00 · 60min</span>
+              </div>
+              <div class="block-desc">Aplicar tudo em projetos reais ou do CargosSalários</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dayPanels -->
+
+    <!-- WEEKLY OVERVIEW -->
+    <div class="overview-card">
+      <div class="overview-title">Visão da Semana</div>
+
+      <div class="week-row">
+        <span class="week-day" style="color:var(--green)">SEG</span>
+        <div class="week-bars">
+          <div class="week-bar bar-alura" style="width:40%">60m</div>
+          <div class="week-bar bar-alura" style="width:60%">90m</div>
+        </div>
+      </div>
+      <div class="week-row">
+        <span class="week-day" style="color:var(--amber)">TER</span>
+        <div class="week-bars">
+          <div class="week-bar bar-sql" style="width:60%">90m</div>
+          <div class="week-bar bar-sql" style="width:40%">60m</div>
+        </div>
+      </div>
+      <div class="week-row">
+        <span class="week-day" style="color:var(--green)">QUA</span>
+        <div class="week-bars">
+          <div class="week-bar bar-alura" style="width:40%">60m</div>
+          <div class="week-bar bar-alura" style="width:60%">90m</div>
+        </div>
+      </div>
+      <div class="week-row">
+        <span class="week-day" style="color:var(--amber)">QUI</span>
+        <div class="week-bars">
+          <div class="week-bar bar-sql" style="width:60%">90m</div>
+          <div class="week-bar bar-sql" style="width:40%">60m</div>
+        </div>
+      </div>
+      <div class="week-row" style="margin-bottom:0">
+        <span class="week-day" style="color:var(--purple)">SEX</span>
+        <div class="week-bars">
+          <div class="week-bar bar-alura" style="width:30%">45m</div>
+          <div class="week-bar bar-sql" style="width:30%">45m</div>
+          <div class="week-bar bar-project" style="width:40%">60m</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div><span class="legend-dot" style="background:var(--green)"></span><span class="legend-label">Alura Trilha</span></div>
+        <div><span class="legend-dot" style="background:var(--amber)"></span><span class="legend-label">SQL Server</span></div>
+        <div><span class="legend-dot" style="background:var(--purple)"></span><span class="legend-label">Projeto / Revisão</span></div>
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="tips-card">
+      <div class="tips-title">💡 Dicas para a rotina funcionar</div>
+      <div class="tip-row">
+        <div class="tip-num">1</div>
+        <div><div class="tip-title">Comece sempre às 21:30</div><div class="tip-desc">Sem negociar. Disciplina supera motivação. Mesmo cansado, inicie — os primeiros 10min são os mais difíceis.</div></div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-num">2</div>
+        <div><div class="tip-title">Anote o que aprendeu</div><div class="tip-desc">Antes de dormir, escreva 3 frases resumindo o que praticou. Consolidação ativa acelera o aprendizado.</div></div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-num">3</div>
+        <div><div class="tip-title">Sexta é dia de projeto</div><div class="tip-desc">Conecte Alura + SQL no CargosSalários. Estudar em contexto real transforma conhecimento em habilidade.</div></div>
+      </div>
+      <div class="tip-row" style="margin-bottom:0">
+        <div class="tip-num">4</div>
+        <div><div class="tip-title">Fim de semana é bônus</div><div class="tip-desc">Não é obrigatório, mas 1h no sábado em algo que te interessa muito pode fazer diferença no longo prazo.</div></div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>  
+</body>
+</html>
